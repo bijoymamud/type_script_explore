@@ -1,0 +1,40 @@
+{
+//
+
+//type assertion
+
+let anything : any;
+
+anything = "Next level web development";
+
+anything = 222;
+(anything as number).toFixed(2);
+
+
+
+const kgToGm = (value : number | string) : string | number | undefined => {
+    if(typeof value === "string"){
+        const convertedValue = parseFloat(value) * 1000;
+        return `The value is: ${convertedValue}`
+    }
+    if (typeof value === "number"){
+        return value * 1000
+    }
+}
+
+const result = kgToGm(1000) as number;
+const result2 = kgToGm("1000") as string;
+
+
+type CustomError = {
+    message : string
+}
+
+try {
+    
+} catch (error) {
+    console.log((error as CustomError).message);
+}
+
+    //
+}
